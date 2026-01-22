@@ -18,26 +18,16 @@ The application exposes RESTful APIs and provides a command-line interface (CLI)
 
 This project intentionally uses a command-line interface instead of a web-based UI.
 
-The goal of this exercise is to focus on backend correctness, data integrity, and concurrency handling, which are critical concerns for a rewards redemption system.  
-Using a CLI allows the application to remain simple, avoids unnecessary frontend complexity, and still provides a clear way to interact with all backend functionality.
+The goal of this exercise is to focus on backend correctness, data integrity, and concurrency handling, which are critical concerns for a rewards redemption system. Using a CLI allows the application to remain simple, avoids unnecessary frontend complexity, and still provides a clear way to interact with all backend functionality.
 
 ---
 
 ## High-Level Architecture
 
-CLI (Rails runner)
-|
-v
-REST Controllers (thin)
-|
-v
-Service Objects (business logic)
-|
-v
-ActiveRecord Models
-|
-v
-SQLite Database
+![Rewards Redemption Architecture](docs/architecture.png)
+
+
+The system follows a simple, backend-first architecture where all business logic is centralized in service objects and accessed via RESTful controllers. The flow starts from a CLI interface, which invokes REST controllers. Controllers delegate all business logic to service objects, which perform transactional operations using ActiveRecord models backed by a SQLite database. A command-line interface (CLI) is used to interact with the application through Rails runner.
 
 ---
 
