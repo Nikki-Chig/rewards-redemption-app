@@ -42,6 +42,7 @@ The system follows a simple, backend-first architecture where all business logic
 
 ## Project Structure
 
+```
 thanx-rewards/
 ├── app/
 │   ├── controllers/ # RESTful API endpoints 
@@ -53,6 +54,7 @@ thanx-rewards/
 │   ├── services/ # Service object specs
 │   └── models/ # Model specs
 
+```
 ---
 
 ## Setup (Local)
