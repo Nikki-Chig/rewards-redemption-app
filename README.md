@@ -1,22 +1,85 @@
 # Rewards Redemption App
 
-A backend-focused rewards redemption system built with Ruby on Rails, using a command-line interface (CLI) to interact with RESTful APIs.
+A backend-focused rewards redemption system built with Ruby on Rails.  
+The application exposes RESTful APIs and provides a command-line interface (CLI) to interact with them.
+
+---
 
 ## Tech Stack
 - Ruby 3.4.3
 - Rails 8.0.2
-- SQLite
-- RSpec
-- RuboCop
+- SQLite (for simplicity and ease of setup)
+- RSpec (testing)
+- RuboCop (linting, Rails Omakase style)
 
-## Why a CLI?
-This project intentionally uses a CLI interface to focus on backend correctness, data integrity, and concurrency handling, while avoiding unnecessary frontend complexity.
+---
 
-## Setup
-Instructions coming soon.
+## Interface Choice: Command-Line Interface (CLI)
+
+This project intentionally uses a command-line interface instead of a web-based UI.
+
+The goal of this exercise is to focus on backend correctness, data integrity, and concurrency handling, which are critical concerns for a rewards redemption system.  
+Using a CLI allows the application to remain simple, avoids unnecessary frontend complexity, and still provides a clear way to interact with all backend functionality.
+
+---
+
+## High-Level Architecture
+
+CLI (Rails runner)
+|
+v
+REST Controllers (thin)
+|
+v
+Service Objects (business logic)
+|
+v
+ActiveRecord Models
+|
+v
+SQLite Database
+
+---
+
+### Design Principles
+- Controllers are thin and delegate business logic
+- Business logic lives in service objects
+- Models contain associations and validations only
+- Database constraints enforce correctness
+- All state-changing operations are transactional
+
+---
+
+## Project Structure
+
+thanx-rewards/
+├── app/
+│   ├── controllers/ # RESTful API endpoints 
+│   ├── models/ # ActiveRecord models
+│   ├── services/  # Business logic (e.g. reward redemption)
+│   ├── cli/  # Command-line interface
+├── spec/
+│   ├── requests/ # API request specs
+│   ├── services/ # Service object specs
+│   └── models/ # Model specs
+
+---
+
+## Setup (Local)
+```bash
+bundle install
+rails db:setup
+```
+CLI instructions will be provided after setup.
+
+---
 
 ## Architecture
 Details coming soon.
 
+---
+
 ## AI Usage
-Details coming soon.
+AI tools were used as an assistant for reviewing requirements, identifying edge cases, and refining architecture decisions. All code and design decisions were fully reviewed and understood by the author.
+
+---
