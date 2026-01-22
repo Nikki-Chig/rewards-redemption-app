@@ -1,24 +1,22 @@
-# README
+# Rewards Redemption App
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+A backend-focused rewards redemption system built with Ruby on Rails, using a command-line interface (CLI) to interact with RESTful APIs.
 
-Things you may want to cover:
+## Tech Stack
+- Ruby 3.4.3
+- Rails 8.0.2
+- SQLite
+- RSpec
+- RuboCop
 
-* Ruby version
+## Why a CLI?
+This project intentionally uses a CLI interface to focus on backend correctness, data integrity, and concurrency handling, while avoiding unnecessary frontend complexity.
 
-* System dependencies
+## Setup
+Instructions coming soon.
 
-* Configuration
+## Architecture
+Details coming soon.
 
-* Database creation
-
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+## AI Usage
+Details coming soon.
