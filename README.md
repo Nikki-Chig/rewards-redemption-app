@@ -38,6 +38,10 @@ The system follows a simple, backend-first architecture where all business logic
 - Database constraints enforce correctness
 - All state-changing operations are transactional
 
+### Note
+- CSRF protection is configured for API usage using null_session to support CLI and external clients.
+- All API endpoints were manually verified using Postman.
+
 ---
 
 ## Project Structure
