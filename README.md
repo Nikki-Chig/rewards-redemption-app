@@ -61,13 +61,23 @@ thanx-rewards/
 ```bash
 bundle install
 rails db:setup
+bin/rewards_cli
 ```
-CLI instructions will be provided after setup.
 
 ---
 
-## Architecture
-Details coming soon.
+## CLI Usage
+
+After setting up the application, you can interact with the system using the CLI:
+
+```bash
+bin/rewards_cli
+```
+The CLI allows you to:
+- View points balance
+- Browse available rewards
+- Redeem a reward
+- View redemption history
 
 ---
 
