@@ -10,3 +10,12 @@ AllCops:
   Exclude:
     - "db/schema.rb"
     - "bin/**/*"
+
+RSpec/MultipleExpectations:
+  Enabled: false
+
+RSpec/ExampleLength:
+  Enabled: false
+
+RSpec/LetSetup:
+  Enabled: false
