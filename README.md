@@ -26,15 +26,14 @@ The goal of this exercise is to focus on backend correctness, data integrity, an
 
 ![Rewards Redemption Architecture](docs/architecture.png)
 
-
-The system follows a simple, backend-first architecture where all business logic is centralized in service objects and accessed via RESTful controllers. The system follows a backend-first architecture where all business logic is centralized in service objects. Both RESTful controllers and the command-line interface (CLI) boot the Rails environment and delegate business operations to shared service objects. These services perform transactional operations using ActiveRecord models backed by a SQLite database.
+The system follows a backend-first architecture where all business logic is centralized in service objects. Both RESTful controllers and the command-line interface (CLI) boot the Rails environment and delegate business operations to shared service objects. These services perform transactional operations using ActiveRecord models backed by a SQLite database.
 
 ---
 
 ### Design Principles
 - Controllers are thin and delegate business logic
 - Business logic lives in service objects
-- Models contain associations and validations only
+- Models focus on associations and persistence concerns
 - Database constraints enforce correctness
 - All state-changing operations are transactional
 
@@ -50,7 +49,7 @@ rewards-redemption-app/
 │   ├── services/  # Business logic 
 │   ├── cli/  # Command-line interface
 ├── bin/
-│   ├── rewards_cli/ # # CLI entry point
+│   ├── rewards_cli/ # CLI entry point
 ├── config/
 │   ├── routes.rb
 │   ├── application.rb
@@ -90,7 +89,7 @@ The CLI allows you to:
 ---
 
 ## AI Usage
-AI tools were used as an assistant for bug fixes and documentation. All decisions made by AI were fully reviewed and understood by the author.
+AI tools were used as an assistant for debugging, reviewing edge cases, and refining documentation. All design and implementation decisions were fully reviewed and understood by the author.
 
 ---
 
