@@ -27,7 +27,7 @@ The goal of this exercise is to focus on backend correctness, data integrity, an
 ![Rewards Redemption Architecture](docs/architecture.png)
 
 
-The system follows a simple, backend-first architecture where all business logic is centralized in service objects and accessed via RESTful controllers. The flow starts from a CLI interface, which invokes REST controllers. Controllers delegate all business logic to service objects, which perform transactional operations using ActiveRecord models backed by a SQLite database. A command-line interface (CLI) is used to interact with the application through Rails runner.
+The system follows a simple, backend-first architecture where all business logic is centralized in service objects and accessed via RESTful controllers. The system follows a backend-first architecture where all business logic is centralized in service objects. Both RESTful controllers and the command-line interface (CLI) boot the Rails environment and delegate business operations to shared service objects. These services perform transactional operations using ActiveRecord models backed by a SQLite database.
 
 ---
 
@@ -38,21 +38,25 @@ The system follows a simple, backend-first architecture where all business logic
 - Database constraints enforce correctness
 - All state-changing operations are transactional
 
-### Note
-- CSRF protection is configured for API usage using null_session to support CLI and external clients.
-- All API endpoints were manually verified using Postman.
-
 ---
 
 ## Project Structure
 
 ```
-thanx-rewards/
+rewards-redemption-app/
 ├── app/
 │   ├── controllers/ # RESTful API endpoints 
 │   ├── models/ # ActiveRecord models
-│   ├── services/  # Business logic (e.g. reward redemption)
+│   ├── services/  # Business logic 
 │   ├── cli/  # Command-line interface
+├── bin/
+│   ├── rewards_cli/ # # CLI entry point
+├── config/
+│   ├── routes.rb
+│   ├── application.rb
+├── db/
+│   ├── migrate/ # Database schema and constraints
+│   ├── seeds.rb # Seed data for local testing
 ├── spec/
 │   ├── requests/ # API request specs
 │   ├── services/ # Service object specs
@@ -64,7 +68,7 @@ thanx-rewards/
 ## Setup (Local)
 ```bash
 bundle install
-rails db:setup
+bin/rails db:setup
 bin/rewards_cli
 ```
 
@@ -86,6 +90,33 @@ The CLI allows you to:
 ---
 
 ## AI Usage
-AI tools were used as an assistant for reviewing requirements, identifying edge cases, and refining architecture decisions. All code and design decisions were fully reviewed and understood by the author.
+AI tools were used as an assistant for bug fixes and documentation. All decisions made by AI were fully reviewed and understood by the author.
+
+---
+
+### Note - General
+- CSRF protection is configured for API usage using null_session to support CLI and external clients.
+- All API endpoints were manually verified using Postman.
+---
+
+## Note - Pagination
+For simplicity, API responses are not paginated in this implementation.
+
+In a production system, pagination would be especially important for redemption history, which is an append-only and potentially unbounded dataset. A cursor-based pagination strategy ordered by `created_at` would be a natural fit to ensure consistent performance and predictable result sets as data volume grows.
+
+Pagination would also be considered for browsing rewards if the dataset were to grow significantly, though in most cases the rewards catalog is expected to remain relatively small.
+
+Pagination was intentionally omitted here to keep the solution focused on core correctness, transactional safety, and concurrency handling.
+
+---
+
+## Note - Testing Scope
+The test suite focuses primarily on service objects and request-level behavior.
+
+Service objects are extensively tested because they encapsulate all critical business logic, including transactional integrity, locking, and edge-case handling for reward redemption. Request specs validate API behavior end-to-end without tightly coupling tests to controller implementation details.
+
+Dedicated controller unit tests were intentionally omitted, as controllers are thin and primarily delegate work to services. Model tests are minimal because most domain rules are enforced through database constraints and service-level logic rather than complex model behavior.
+
+In a larger production system, additional model and controller tests could be added as complexity grows.
 
 ---
