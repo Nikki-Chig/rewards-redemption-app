@@ -93,11 +93,6 @@ The CLI allows you to:
 
 ---
 
-## AI Usage
-AI tools were used as an assistant for debugging, reviewing edge cases, and refining documentation. All design and implementation decisions were fully reviewed and understood by the author.
-
----
-
 ### Note - General
 - CSRF protection is configured for API usage using null_session to support CLI and external clients.
 - All API endpoints were manually verified using Postman.
@@ -122,5 +117,10 @@ Service objects are extensively tested because they encapsulate all critical bus
 Dedicated controller unit tests were intentionally omitted, as controllers are thin and primarily delegate work to services. Model tests are minimal because most domain rules are enforced through database constraints and service-level logic rather than complex model behavior.
 
 In a larger production system, additional model and controller tests could be added as complexity grows.
+
+---
+
+## AI Usage
+AI tools were used as an assistant for debugging, reviewing edge cases, and refining documentation. All design and implementation decisions were fully reviewed and understood by the author.
 
 ---
