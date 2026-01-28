@@ -1,4 +1,4 @@
-User.create!(points_balance: 100)
+User.create!(points_balance: 500)
 
 Reward.create!(
   name: "Free Coffee",
