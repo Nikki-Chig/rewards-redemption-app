@@ -70,6 +70,11 @@ bundle install
 bin/rails db:setup
 bin/rewards_cli
 ```
+*Seed Data* :  The project includes seed data to make evaluation easier.
+Running `bin/rails db:setup` will create:
+- A default user with 500 points
+- A small set of active rewards
+This allows the CLI and API to be exercised immediately without manual setup.
 
 ---
 
